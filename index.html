@@ -332,7 +332,7 @@ body.immersive .level-panel .controls .btn.orange{min-height:54px;font-size:20px
       <button class="scenario" data-level="4" style="--accent:#2e7d32"><span class="thumb" aria-hidden="true"><canvas data-thumb="4" width="640" height="280"></canvas><span class="thumb-play">▶</span></span><span class="lvl">Cenário 4 · 700m</span><span class="name">🌲 Forest Trail Run</span><span class="goal-line">Trilha na mata: raízes, troncos e lama que freia.</span><span class="play-line">▶ Jogar</span></button>
       <button class="scenario" data-level="5" style="--accent:#3b4470"><span class="thumb" aria-hidden="true"><canvas data-thumb="5" width="640" height="280"></canvas><span class="thumb-play">▶</span></span><span class="lvl">Cenário 5 · 800m</span><span class="name">🌙 Maratona ao Luar</span><span class="goal-line">Corrida noturna: trechos de sombra escondem os obstáculos.</span><span class="play-line">▶ Jogar</span></button>
       <button class="scenario" data-level="6" style="--accent:#4aa3d8"><span class="thumb" aria-hidden="true"><canvas data-thumb="6" width="640" height="280"></canvas><span class="thumb-play">▶</span></span><span class="lvl">Cenário 6 · 900m</span><span class="name">🏖️ Corrida na Praia</span><span class="goal-line">Pé na areia: a areia freia e as ondas empurram para trás.</span><span class="play-line">▶ Jogar</span></button>
-      <button class="scenario" data-level="7" style="--accent:#43a047"><span class="thumb" aria-hidden="true"><canvas data-thumb="7" width="640" height="280"></canvas><span class="thumb-play">▶</span></span><span class="lvl">Cenário 7 · 1000m</span><span class="name">🌳 Parque Verde</span><span class="goal-line">Parque da Redenção, em Porto Alegre: monumento, lago e Brique.</span><span class="play-line">▶ Jogar</span></button>
+      <button class="scenario" data-level="7" style="--accent:#43a047"><span class="thumb" aria-hidden="true"><canvas data-thumb="7" width="640" height="280"></canvas><span class="thumb-play">▶</span></span><span class="lvl">Cenário 7 · 1000m</span><span class="name">🌳 Parque Verde</span><span class="goal-line">Parque da Redenção, em Porto Alegre: monumento, roda-gigante e Brique.</span><span class="play-line">▶ Jogar</span></button>
       <button class="scenario" data-level="8" style="--accent:#e8845c"><span class="thumb" aria-hidden="true"><canvas data-thumb="8" width="640" height="280"></canvas><span class="thumb-play">▶</span></span><span class="lvl">Cenário 8 · 1100m · Final</span><span class="name">⛰️ Subida da Serra</span><span class="goal-line">Serra gaúcha ao amanhecer, com vento contra, até o mirante.</span><span class="play-line">▶ Jogar</span></button>
     </div>
 
@@ -494,7 +494,7 @@ body.immersive .level-panel .controls .btn.orange{min-height:54px;font-size:20px
   <!-- 9. CENÁRIO 7 — PARQUE VERDE -->
   <section class="level-panel" id="play7" data-level="7" aria-label="Cenário 7">
     <h2>Cenário 7 — Parque Verde 🌳<span class="newtag">NOVO • 10 DEZ</span></h2>
-    <p class="sub">A sua escolha, Juliano: uma corrida pelo <strong>Parque da Redenção (Parque Farroupilha)</strong>, em Porto Alegre. Você passa pelo <strong>Monumento ao Expedicionário</strong> — o arco duplo de pedra no eixo central, o cartão-postal do parque —, pelo <strong>espelho d'água com o chafariz</strong> bem em frente ao monumento, pelo <strong>lago com os pedalinhos</strong>, pelas <strong>alamedas arborizadas</strong>, pelos gramados com <strong>rodas de chimarrão</strong> e pelas <strong>barracas do Brique da Redenção</strong>, a feira de domingo da Av. José Bonifácio. No caminho, pule <strong>bancos de praça, raízes de árvores e barracas do Brique</strong> — poucos, grandes e com sombra no chão, para você ver cada um chegando de longe. Mesmo corredor escolhido, mesmos controles: toque na pista, aperte Espaço ou use o botão PULAR. Mesmos 3 corações.</p>
+    <p class="sub">A sua escolha, Juliano: uma corrida pelo <strong>Parque da Redenção (Parque Farroupilha)</strong>, em Porto Alegre. Você passa pelo <strong>Monumento ao Expedicionário</strong> — o arco duplo de pedra no eixo central, o cartão-postal do parque —, pelo <strong>espelho d'água com o chafariz</strong> bem em frente ao monumento, pela <strong>roda-gigante de cabines coloridas</strong>, pelo <strong>lago com os pedalinhos</strong>, pelas <strong>alamedas arborizadas</strong>, pelos gramados com <strong>rodas de chimarrão</strong> e pelas <strong>barracas do Brique da Redenção</strong>, a feira de domingo da Av. José Bonifácio. No caminho, pule <strong>bancos de praça, raízes de árvores e barracas do Brique</strong> — poucos, grandes e com sombra no chão, para você ver cada um chegando de longe. Mesmo corredor escolhido, mesmos controles: toque na pista, aperte Espaço ou use o botão PULAR. Mesmos 3 corações.</p>
     <div class="goal"><span style="font-size:26px">🎯</span><span>COMO VENCER: Complete a corrida pelo parque até os <strong>1000m</strong> para vencer o Parque Verde (+150 de bônus de chegada). Perder os 3 corações antes disso encerra a corrida.</span></div>
     <div class="who">🏃 Corredor: <b class="charName">Juliano</b></div>
     <div class="hud">
@@ -851,7 +851,6 @@ document.querySelectorAll('.pick').forEach(function(b){ b.addEventListener('clic
      Usa CHAR já resolvido pelo setChar. */
   gaEvent('personagem_escolhido',{personagem:CHAR_NAMES[CHAR]});
 }); });
-
 /* ===== CENÁRIO 1 — ORLA WARM-UP ===== */
 var canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
 var W=960,H=420,ground=342;
@@ -867,6 +866,122 @@ function setMsg(t){document.getElementById('msg').textContent=t}
 function updateHUD(){document.getElementById('score').textContent=score;document.getElementById('dist').textContent=Math.floor(dist)+'m';document.getElementById('hearts').textContent=hearts>0?'❤️'.repeat(hearts):'💔';document.getElementById('best').textContent=best}
 function jump(){if(!running||over||paused)return; if(!player.jumping){player.vy=-15.2;player.jumping=true}}
 function spawn(){ if(frame%128===0){obs.push({x:W+30,y:ground-36,w:30,h:36,hit:false})} if(frame%78===0){var isMedal=Math.random()<0.28; items.push({x:W+30,y:ground-90-Math.random()*70,type:isMedal?'medal':'banana',got:false})} }
+/* Quiosque DOCA da Orla — só decoração do Cenário 1, sem colisão nem
+   interação. Reproduz a foto do Doca 8 na ilustração chapada do jogo:
+   cobertura preta plana inclinada com letreiro DOCA dourado no canto,
+   paredes de ripas de madeira, balcão claro de concreto com tampo de
+   madeira, luminárias pendentes de vime, banquinhos altos e floreira.
+   Aparece duas vezes no percurso (centro da tela aos 150m e aos 430m),
+   em parallax de fundo entre os postes inclinados e fora da faixa de
+   rodagem: a base assenta na faixa verde, acima da pista vermelha, e o
+   desenho fica atrás de corredor, obstáculos e coletáveis. */
+var KIOSK_AT1=[150,430];
+function drawKiosk1(cx){
+ var b=ground-4,bb=b-7; /* base da laje / pé do corpo, acima da pista */
+ ctx.save(); ctx.globalAlpha=1;
+ /* laje de concreto */
+ ctx.fillStyle='#c9cfcb'; ctx.beginPath();
+ ctx.moveTo(cx-142,b); ctx.lineTo(cx+142,b); ctx.lineTo(cx+132,bb); ctx.lineTo(cx-132,bb); ctx.closePath(); ctx.fill();
+ ctx.strokeStyle='rgba(20,24,18,.45)'; ctx.lineWidth=2; ctx.stroke();
+ /* paredes laterais de ripas de madeira */
+ [-104,52].forEach(function(x0){
+  ctx.fillStyle='#9c5c2d'; ctx.fillRect(cx+x0,b-114,52,bb-(b-114));
+  ctx.strokeStyle='#6e3d1c'; ctx.lineWidth=2;
+  for(var y=b-107;y<bb-2;y+=7){ctx.beginPath();ctx.moveTo(cx+x0,y);ctx.lineTo(cx+x0+52,y);ctx.stroke();}
+  ctx.strokeStyle='rgba(255,220,170,.35)'; ctx.lineWidth=1;
+  for(var y2=b-110;y2<bb-2;y2+=14){ctx.beginPath();ctx.moveTo(cx+x0,y2);ctx.lineTo(cx+x0+52,y2);ctx.stroke();}
+ });
+ /* abertura central escura, com parede de azulejos ao fundo à direita */
+ ctx.fillStyle='#20262c'; ctx.fillRect(cx-58,b-114,110,57);
+ ctx.fillStyle='#cfd8d2'; ctx.fillRect(cx+30,b-102,22,45);
+ ctx.strokeStyle='rgba(90,105,98,.55)'; ctx.lineWidth=1;
+ for(var ty=b-93;ty<b-57;ty+=9){ctx.beginPath();ctx.moveTo(cx+30,ty);ctx.lineTo(cx+52,ty);ctx.stroke();}
+ /* geladeira e máquina de café no interior */
+ ctx.fillStyle='#b9c0c4'; ctx.fillRect(cx-52,b-88,22,31);
+ ctx.fillStyle='#2c343a'; ctx.fillRect(cx-48,b-84,14,20);
+ ctx.fillStyle='#11161a'; ctx.fillRect(cx-6,b-86,26,29);
+ ctx.fillStyle='#8d979e'; ctx.fillRect(cx-6,b-86,26,5);
+ ctx.fillStyle='#e8ecea'; ctx.fillRect(cx+2,b-74,10,7);
+ /* luminárias pendentes de vime */
+ [-32,22].forEach(function(lx){
+  ctx.strokeStyle='#0f1214'; ctx.lineWidth=2.5;
+  ctx.beginPath(); ctx.moveTo(cx+lx,b-114); ctx.lineTo(cx+lx,b-104); ctx.stroke();
+  ctx.fillStyle='#d99a3d'; ctx.beginPath();
+  ctx.moveTo(cx+lx-17,b-80);
+  ctx.quadraticCurveTo(cx+lx-15,b-102,cx+lx-11,b-104);
+  ctx.lineTo(cx+lx+11,b-104);
+  ctx.quadraticCurveTo(cx+lx+15,b-102,cx+lx+17,b-80);
+  ctx.closePath(); ctx.fill();
+  ctx.strokeStyle='#9a6420'; ctx.lineWidth=2; ctx.stroke();
+  ctx.strokeStyle='rgba(122,75,36,.65)'; ctx.lineWidth=1.6;
+  [-97,-89].forEach(function(ly){ctx.beginPath();ctx.moveTo(cx+lx-14,b+ly);ctx.quadraticCurveTo(cx+lx,b+ly+4,cx+lx+14,b+ly);ctx.stroke();});
+  ctx.fillStyle='rgba(255,214,120,.35)'; ctx.beginPath(); ctx.ellipse(cx+lx,b-78,14,4,0,0,7); ctx.fill();
+ });
+ /* balcão claro de concreto, com tampo de madeira atravessando a frente */
+ ctx.fillStyle='#d7dbd7'; ctx.fillRect(cx-58,b-51,110,bb-(b-51));
+ ctx.strokeStyle='#a9b0aa'; ctx.lineWidth=2;
+ [-21,16].forEach(function(sx){ctx.beginPath();ctx.moveTo(cx+sx,b-51);ctx.lineTo(cx+sx,bb);ctx.stroke();});
+ ctx.fillStyle='#74401e'; ctx.fillRect(cx-112,b-57,224,6);
+ ctx.fillStyle='#9a5a2e'; ctx.fillRect(cx-112,b-57,224,2);
+ /* cardápio, vitrine e xícaras sobre o balcão */
+ ctx.fillStyle='#ffffff'; ctx.fillRect(cx-54,b-72,12,15);
+ ctx.fillStyle='#e94e3c'; ctx.fillRect(cx-51,b-69,6,9);
+ ctx.fillStyle='rgba(190,225,235,.88)'; ctx.fillRect(cx+28,b-70,22,13);
+ ctx.strokeStyle='#7d929c'; ctx.lineWidth=1.6; ctx.strokeRect(cx+28,b-70,22,13);
+ ctx.fillStyle='#c97b2e';
+ [34,41,47].forEach(function(px){ctx.beginPath();ctx.arc(cx+px,b-61,3,0,7);ctx.fill();});
+ ctx.fillStyle='#ffffff'; ctx.fillRect(cx+20,b-63,5,6); ctx.fillRect(cx+26,b-63,5,6);
+ /* montantes pretos da estrutura */
+ ctx.fillStyle='#14181c';
+ [-107,-61,49,101].forEach(function(px){ctx.fillRect(cx+px,b-114,6,bb-(b-114));});
+ ctx.strokeStyle='rgba(20,24,18,.5)'; ctx.lineWidth=2; ctx.strokeRect(cx-104,b-114,208,bb-(b-114));
+ /* plaquinha do número, como na parede lateral da foto */
+ ctx.fillStyle='#14181c'; ctx.fillRect(cx+80,b-102,19,12);
+ ctx.fillStyle='#d9a84e'; ctx.font='800 9px Barlow, sans-serif'; ctx.textAlign='center'; ctx.fillText('08',cx+89.5,b-93); ctx.textAlign='left';
+ /* forro ripado sob a cobertura */
+ ctx.fillStyle='#101417'; ctx.beginPath();
+ ctx.moveTo(cx-112,b-124); ctx.lineTo(cx+112,b-136); ctx.lineTo(cx+112,b-114); ctx.lineTo(cx-112,b-114); ctx.closePath(); ctx.fill();
+ ctx.strokeStyle='rgba(255,255,255,.14)'; ctx.lineWidth=2;
+ for(var fx=-104;fx<112;fx+=13){ctx.beginPath();ctx.moveTo(cx+fx,b-114);ctx.lineTo(cx+fx+7,b-124-(fx+112)*0.054);ctx.stroke();}
+ /* cobertura preta plana, levemente inclinada, com beiral largo */
+ ctx.fillStyle='#1d2329'; ctx.beginPath();
+ ctx.moveTo(cx-136,b-126); ctx.lineTo(cx+136,b-140); ctx.lineTo(cx+136,b-128); ctx.lineTo(cx-136,b-114); ctx.closePath(); ctx.fill();
+ ctx.strokeStyle='rgba(20,24,18,.65)'; ctx.lineWidth=2; ctx.stroke();
+ ctx.strokeStyle='#46525c'; ctx.lineWidth=2.5;
+ ctx.beginPath(); ctx.moveTo(cx-136,b-126); ctx.lineTo(cx+136,b-140); ctx.stroke();
+ /* letreiro DOCA dourado no canto esquerdo da cobertura */
+ ctx.save(); ctx.translate(cx-132,b-127); ctx.rotate(-0.045);
+ ctx.fillStyle='#d9a84e'; ctx.font='800 27px "Barlow Condensed", sans-serif'; ctx.textAlign='left';
+ ctx.fillText('DOCA',0,0); ctx.restore();
+ /* banquinhos altos de madeira na frente do balcão */
+ [-42,-10,68,96].forEach(function(sx){
+  ctx.strokeStyle='#a06a2c'; ctx.lineWidth=3; ctx.lineCap='round';
+  ctx.beginPath();
+  ctx.moveTo(cx+sx-7,b-32); ctx.lineTo(cx+sx-11,bb);
+  ctx.moveTo(cx+sx+7,b-32); ctx.lineTo(cx+sx+11,bb);
+  ctx.moveTo(cx+sx-2,b-32); ctx.lineTo(cx+sx-3,bb);
+  ctx.moveTo(cx+sx+2,b-32); ctx.lineTo(cx+sx+3,bb);
+  ctx.moveTo(cx+sx-9,b-16); ctx.lineTo(cx+sx+9,b-16);
+  ctx.stroke(); ctx.lineCap='butt';
+  ctx.fillStyle='#b07a35'; ctx.fillRect(cx+sx-10,b-37,20,5);
+  ctx.strokeStyle='#7a4b24'; ctx.lineWidth=1.6; ctx.strokeRect(cx+sx-10,b-37,20,5);
+ });
+ /* floreira de madeira com plantas, à esquerda */
+ [-130,-118,-106].forEach(function(px,i){
+  ctx.fillStyle=i%2?'#5da244':'#3e9b4f'; ctx.beginPath();
+  ctx.moveTo(cx+px,b-32);
+  ctx.quadraticCurveTo(cx+px-11,b-50,cx+px-13,b-58);
+  ctx.quadraticCurveTo(cx+px-2,b-52,cx+px,b-44);
+  ctx.quadraticCurveTo(cx+px+3,b-54,cx+px+11,b-60);
+  ctx.quadraticCurveTo(cx+px+10,b-46,cx+px+6,b-32);
+  ctx.closePath(); ctx.fill();
+ });
+ ctx.fillStyle='#6e4525'; ctx.fillRect(cx-140,b-32,38,bb-(b-32));
+ ctx.strokeStyle='#4c2e16'; ctx.lineWidth=2;
+ for(var py=b-24;py<bb-2;py+=7){ctx.beginPath();ctx.moveTo(cx-140,py);ctx.lineTo(cx-102,py);ctx.stroke();}
+ ctx.fillStyle='#59371d'; ctx.fillRect(cx-142,b-36,42,5);
+ ctx.restore();
+}
 function draw(){
  beginView(ctx);
  ctx.fillStyle='#ffdf5c';ctx.beginPath();ctx.arc(860,58,28,0,7);ctx.fill();
@@ -875,6 +990,9 @@ function draw(){
  ctx.fillStyle='#e94e3c';ctx.fillRect(0,ground,W,H-ground);
  ctx.fillStyle='#fff'; for(var d=0;d<10;d++){var lx=((d*130-(dist*3)%130)+130)%(W+130)-20; ctx.fillRect(lx,ground+34,56,7);}
  ctx.fillStyle='#5da244';ctx.fillRect(0,ground-10,W,10);
+ /* quiosque DOCA ao fundo (parallax 9px/m), atrás de obstáculos,
+    coletáveis e corredor — decoração, sem colisão */
+ KIOSK_AT1.forEach(function(at){var kx=480+(at-dist)*9; if(kx>-175&&kx<W+175)drawKiosk1(kx);});
  obs.forEach(function(o){groundShadow(ctx,o.x+15,ground,24); drawConeObs(ctx,o.x+15,ground,40,44);});
  items.forEach(function(it){ if(it.got)return; drawItemFront(ctx,it.type,it.x,it.y);});
  ctx.fillStyle='rgba(0,0,0,.18)';ctx.beginPath();ctx.ellipse(player.x+player.w/2,ground+8,42,8,0,0,7);ctx.fill();
@@ -1356,8 +1474,13 @@ reset6();
 /* ===== CENÁRIO 7 — PARQUE VERDE (PARQUE DA REDENÇÃO) =====
    A escolha do Juliano: corrida pelo Parque Farroupilha (a Redenção),
    em Porto Alegre, retratado na estética plana do jogo — Monumento ao
-   Expedicionário (o arco duplo de pedra no eixo central), espelho
-   d'água com chafariz em frente ao monumento, lago com pedalinhos,
+   Expedicionário (o arco duplo de pedra no eixo central, reproduzido
+   da foto enviada pelo Juliano: parede maciça de pedra clara com dois
+   arcos altos, topo escalonado, relevo entre os arcos, mastros na
+   frente e palmeiras ao fundo — substitui o arco inicial do jogo),
+   a roda-gigante do parque (estrutura metálica clara, cabines
+   coloridas girando devagar e bilheteria na base, também da foto),
+   espelho d'água com chafariz, lago com pedalinhos,
    alamedas arborizadas, gramados com rodas de chimarrão e as barracas
    do Brique da Redenção. Terreno plano: a pista nunca sai da tela.
    Obstáculos temáticos (banco de praça, raiz de árvore, barraca do
@@ -1366,19 +1489,20 @@ reset6();
    Bananas +10, medalhas +25, 3 corações; vitória aos 1000m (+150). */
 var canvas7=document.getElementById('game7'),ctx7=canvas7.getContext('2d');
 var running7=false,over7=false,won7=false,paused7=false,score7=0,dist7=0,best7=0,hearts7=3,frame7=0,scroll7=0,speed7=5.8,phase7=0;
-var GOAL7=1000,FINISH7=GOAL7*16,PAR7=0.5,FEATW7=900;
+var GOAL7=1000,FINISH7=GOAL7*16,PAR7=0.5,FEATW7=640;
+var REDUCED7=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 var player7={x:110,y:ground-118,w:92,h:118,vy:0,jumping:false};
 var obs7=[],items7=[],lastObsWx7=-9999;
 var clouds7=[{x:70,y:42,s:1},{x:360,y:28,s:.7},{x:660,y:56,s:1.2},{x:880,y:34,s:.8}];
 var trees7=[]; for(var ti7=0;ti7<14;ti7++){trees7.push({off:ti7*175+((ti7*67)%90),h:104+((ti7*53)%56),s:0.8+((ti7*29)%50)/100});}
-var FEAT7=['monumento','espelho','gramado','lago','brique'];
+var FEAT7=['monumento','roda','espelho','gramado','lago','brique'];
 var OBS7=[
  {kind:'bench',w:58,h:36,label:'banco de praça'},
  {kind:'root',w:48,h:26,label:'raiz de árvore'},
  {kind:'stall',w:66,h:54,label:'barraca do Brique'}
 ];
 function featType7(i){return FEAT7[((i%FEAT7.length)+FEAT7.length)%FEAT7.length];}
-function zoneName7(){var i=Math.floor((scroll7*PAR7+player7.x+player7.w/2)/FEATW7); var t=featType7(i); if(t==='monumento')return '🏛️ Monumento ao Expedicionário'; if(t==='espelho')return '⛲ Espelho d\'água'; if(t==='gramado')return '🧉 Roda de chimarrão'; if(t==='lago')return '🚣 Lago dos pedalinhos'; return '🎪 Brique da Redenção';}
+function zoneName7(){var i=Math.floor((scroll7*PAR7+player7.x+player7.w/2)/FEATW7); var t=featType7(i); if(t==='monumento')return '🏛️ Monumento ao Expedicionário'; if(t==='roda')return '🎡 Roda-gigante'; if(t==='espelho')return '⛲ Espelho d\'água'; if(t==='gramado')return '🧉 Roda de chimarrão'; if(t==='lago')return '🚣 Lago dos pedalinhos'; return '🎪 Brique da Redenção';}
 function setMsg7(t){document.getElementById('msg7').textContent=t}
 function updateHUD7(){document.getElementById('score7').textContent=score7;document.getElementById('dist7').textContent=Math.floor(dist7)+'m';document.getElementById('hearts7').textContent=hearts7>0?'❤️'.repeat(hearts7):'💔';document.getElementById('best7').textContent=best7;document.getElementById('park7').textContent=zoneName7();}
 function updatePauseBtn7(){var b=document.getElementById('pauseBtn7'); if(b){b.textContent=paused7?'▶ Continuar':'⏸ Pausar'; b.setAttribute('aria-pressed',paused7?'true':'false');}}
@@ -1399,18 +1523,193 @@ function drawTree7(x,th,s){
  ctx7.fillStyle='#43a047';
  [[-12*s,-th-36],[14*s,-th-42],[0,-th-16]].forEach(function(c){ctx7.beginPath();ctx7.arc(x+c[0],base+c[1],19*s,0,7);ctx7.fill();});
 }
+function drawPalm7(x,base,h,dir){
+ ctx7.strokeStyle='#7a5a38'; ctx7.lineWidth=7; ctx7.lineCap='round';
+ ctx7.beginPath(); ctx7.moveTo(x,base); ctx7.quadraticCurveTo(x+dir*10,base-h*0.55,x+dir*22,base-h); ctx7.stroke();
+ var tx=x+dir*22,ty=base-h;
+ ctx7.strokeStyle='#2e7d32'; ctx7.lineWidth=5;
+ [-2.75,-2.15,-1.55,-0.95,-0.4,0.15].forEach(function(a){
+  ctx7.beginPath(); ctx7.moveTo(tx,ty);
+  ctx7.quadraticCurveTo(tx+Math.cos(a)*34,ty+Math.sin(a)*30-8,tx+Math.cos(a)*52,ty+Math.sin(a)*44+16);
+  ctx7.stroke();
+ });
+ ctx7.fillStyle='#43a047'; ctx7.beginPath(); ctx7.arc(tx,ty,7,0,7); ctx7.fill();
+ ctx7.lineCap='butt';
+}
+/* Monumento ao Expedicionário — reproduz a foto enviada pelo Juliano
+   na ilustração chapada do jogo, substituindo o arco inicial: parede
+   maciça de pedra clara/bege acinzentada com DOIS arcos altos lado a
+   lado, topo escalonado, faixa de inscrição gravada, relevo vertical
+   entre os arcos, três mastros na frente e palmeiras ao fundo.
+   Só decoração de fundo, fora da pista, sem colisão. */
 function drawMonument7(cx){
  var base=ground-24;
- ctx7.fillStyle='#a89f8d'; ctx7.fillRect(cx-106,base-8,212,8);
- ctx7.beginPath();
- ctx7.moveTo(cx-84,base-8); ctx7.lineTo(cx-84,base-84); ctx7.arc(cx,base-84,84,Math.PI,0); ctx7.lineTo(cx+84,base-8); ctx7.closePath();
- ctx7.fillStyle='#bdb4a0'; ctx7.fill(); ctx7.strokeStyle='#8a8172'; ctx7.lineWidth=3; ctx7.stroke();
- ctx7.beginPath();
- ctx7.moveTo(cx-54,base-8); ctx7.lineTo(cx-54,base-84); ctx7.arc(cx,base-84,54,Math.PI,0); ctx7.lineTo(cx+54,base-8); ctx7.closePath();
- ctx7.fillStyle='#cfe8f7'; ctx7.fill();
- ctx7.beginPath(); ctx7.moveTo(cx-69,base-8); ctx7.lineTo(cx-69,base-84); ctx7.arc(cx,base-84,69,Math.PI,0); ctx7.lineTo(cx+69,base-8);
- ctx7.strokeStyle='#a89f8d'; ctx7.lineWidth=9; ctx7.stroke();
+ /* palmeiras e copas ao fundo, espiando pelas laterais da parede */
+ drawPalm7(cx-196,base,168,-1); drawPalm7(cx+196,base,178,1);
+ drawPalm7(cx-168,base,128,-1); drawPalm7(cx+170,base,120,1);
+ ctx7.fillStyle='#3e9b4f';
+ [[-182,34],[182,38],[-160,24],[162,26]].forEach(function(t){ctx7.beginPath();ctx7.arc(cx+t[0],base-t[1],30,0,7);ctx7.fill();});
+ /* praça de pedra na frente */
+ ctx7.fillStyle='#d9c8a8'; ctx7.beginPath(); ctx7.ellipse(cx,base+1,196,9,0,0,7); ctx7.fill();
+ ctx7.fillStyle='#c9b48e'; ctx7.beginPath(); ctx7.ellipse(cx,base+1,196,5,0,0,Math.PI); ctx7.fill();
+ /* parede maciça com topo escalonado */
+ function wallPath(){
+  ctx7.beginPath();
+  ctx7.moveTo(cx-165,base); ctx7.lineTo(cx-165,base-148);
+  ctx7.lineTo(cx-148,base-148); ctx7.lineTo(cx-148,base-174);
+  ctx7.lineTo(cx-126,base-174); ctx7.lineTo(cx-126,base-198);
+  ctx7.lineTo(cx+126,base-198); ctx7.lineTo(cx+126,base-174);
+  ctx7.lineTo(cx+148,base-174); ctx7.lineTo(cx+148,base-148);
+  ctx7.lineTo(cx+165,base-148); ctx7.lineTo(cx+165,base);
+  ctx7.closePath();
+ }
+ wallPath(); ctx7.fillStyle='#c8bba2'; ctx7.fill();
+ ctx7.save(); wallPath(); ctx7.clip();
+ /* sombreado lateral e juntas dos blocos de pedra */
+ ctx7.fillStyle='rgba(120,104,80,.20)'; ctx7.fillRect(cx-165,base-198,26,198); ctx7.fillRect(cx+139,base-198,26,198);
+ ctx7.fillStyle='rgba(255,248,230,.28)'; ctx7.fillRect(cx-126,base-198,252,10);
+ ctx7.strokeStyle='rgba(110,96,74,.38)'; ctx7.lineWidth=1.6;
+ for(var y=base-176;y<base-6;y+=24){ctx7.beginPath();ctx7.moveTo(cx-165,y);ctx7.lineTo(cx+165,y);ctx7.stroke();}
+ for(var r=0;r<8;r++){for(var vx=-140+((r%2)*34);vx<165;vx+=68){ctx7.beginPath();ctx7.moveTo(cx+vx,base-176+r*24);ctx7.lineTo(cx+vx,base-152+r*24);ctx7.stroke();}}
+ /* manchas de intemperismo escorrendo pela pedra */
+ ctx7.fillStyle='rgba(96,84,64,.16)';
+ [[-150,14],[-96,9],[-38,12],[44,10],[102,15],[146,11]].forEach(function(st){ctx7.fillRect(cx+st[0],base-196,st[1],150);});
+ ctx7.fillStyle='rgba(96,84,64,.10)';
+ [[-122,20],[-8,16],[72,22]].forEach(function(st){ctx7.fillRect(cx+st[0],base-150,st[1],142);});
+ /* faixa de inscrição gravada no topo (linhas, como na foto) */
+ ctx7.fillStyle='rgba(84,72,54,.55)';
+ var ins=[[-104,34],[-62,22],[-32,40],[16,26],[50,38],[96,20]];
+ ins.forEach(function(d){ctx7.fillRect(cx+d[0],base-188,d[1],4);});
+ [[-78,30],[-40,24],[-8,36],[36,28],[72,24]].forEach(function(d){ctx7.fillRect(cx+d[0],base-178,d[1],3.4);});
+ ctx7.restore();
+ wallPath(); ctx7.strokeStyle='#8a7c62'; ctx7.lineWidth=3; ctx7.stroke();
+ /* os dois arcos altos, com o parque aparecendo através deles */
+ [-82,82].forEach(function(off){
+  var ax=cx+off;
+  function archPath(){
+   ctx7.beginPath();
+   ctx7.moveTo(ax-46,base); ctx7.lineTo(ax-46,base-118);
+   ctx7.arc(ax,base-118,46,Math.PI,0);
+   ctx7.lineTo(ax+46,base); ctx7.closePath();
+  }
+  archPath();
+  var g=ctx7.createLinearGradient(0,base-164,0,base);
+  g.addColorStop(0,'#a8dcff'); g.addColorStop(.62,'#dff2ff'); g.addColorStop(.63,'#8fce6e'); g.addColorStop(1,'#69b84a');
+  ctx7.fillStyle=g; ctx7.fill();
+  ctx7.save(); archPath(); ctx7.clip();
+  ctx7.fillStyle='#3e9b4f';
+  [[-34,52,26],[30,58,30],[0,40,24]].forEach(function(t){ctx7.beginPath();ctx7.arc(ax+t[0],base-t[1],t[2],0,7);ctx7.fill();});
+  ctx7.fillStyle='#d9c8a8';
+  ctx7.beginPath(); ctx7.moveTo(ax-13,base); ctx7.lineTo(ax-5,base-34); ctx7.lineTo(ax+7,base-34); ctx7.lineTo(ax+16,base); ctx7.closePath(); ctx7.fill();
+  drawPalm7(ax+(off<0?-26:26),base-6,86,off<0?-1:1);
+  ctx7.restore();
+  archPath(); ctx7.strokeStyle='#a99a80'; ctx7.lineWidth=10; ctx7.stroke();
+  archPath(); ctx7.strokeStyle='rgba(84,72,54,.65)'; ctx7.lineWidth=2.4; ctx7.stroke();
+ });
+ /* relevo vertical entre os arcos */
+ ctx7.fillStyle='#b3a284'; ctx7.fillRect(cx-21,base-152,42,122);
+ ctx7.strokeStyle='#8a7c62'; ctx7.lineWidth=2.4; ctx7.strokeRect(cx-21,base-152,42,122);
+ ctx7.fillStyle='#8f7f63';
+ ctx7.beginPath(); ctx7.arc(cx,base-132,8,0,7); ctx7.fill(); /* cabeça */
+ ctx7.beginPath(); /* tronco e pernas da figura em relevo */
+ ctx7.moveTo(cx-10,base-122); ctx7.lineTo(cx+10,base-122); ctx7.lineTo(cx+7,base-84);
+ ctx7.lineTo(cx+11,base-38); ctx7.lineTo(cx+3,base-38); ctx7.lineTo(cx,base-76);
+ ctx7.lineTo(cx-4,base-38); ctx7.lineTo(cx-12,base-38); ctx7.lineTo(cx-7,base-84);
+ ctx7.closePath(); ctx7.fill();
+ ctx7.strokeStyle='#7c6c50'; ctx7.lineWidth=4; ctx7.lineCap='round';
+ ctx7.beginPath(); ctx7.moveTo(cx-13,base-116); ctx7.lineTo(cx+14,base-70); ctx7.stroke(); /* fuzil diagonal */
+ ctx7.beginPath(); ctx7.moveTo(cx-10,base-118); ctx7.lineTo(cx-17,base-92); ctx7.stroke();
+ ctx7.beginPath(); ctx7.moveTo(cx+10,base-118); ctx7.lineTo(cx+16,base-94); ctx7.stroke();
+ ctx7.lineCap='butt';
+ ctx7.fillStyle='rgba(255,248,230,.35)'; ctx7.fillRect(cx-21,base-152,5,122);
+ /* mastros na frente: o central, mais alto, e os dois laterais */
+ [[-82,base-188],[82,base-188]].forEach(function(m){
+  ctx7.strokeStyle='rgba(125,136,145,.85)'; ctx7.lineWidth=2.6;
+  ctx7.beginPath(); ctx7.moveTo(cx+m[0],base); ctx7.lineTo(cx+m[0],m[1]); ctx7.stroke();
+ });
+ ctx7.strokeStyle='#7d8891'; ctx7.lineWidth=3.6;
+ ctx7.beginPath(); ctx7.moveTo(cx,base); ctx7.lineTo(cx,base-234); ctx7.stroke();
+ ctx7.fillStyle='#c9a84e'; ctx7.beginPath(); ctx7.arc(cx,base-237,4.4,0,7); ctx7.fill();
+ /* pedestal do mastro central, com plaquinha */
+ ctx7.fillStyle='#bdb09a';
+ ctx7.beginPath(); ctx7.moveTo(cx-27,base+2); ctx7.lineTo(cx-18,base-15); ctx7.lineTo(cx+18,base-15); ctx7.lineTo(cx+27,base+2); ctx7.closePath(); ctx7.fill();
+ ctx7.strokeStyle='#8a7c62'; ctx7.lineWidth=2; ctx7.stroke();
+ ctx7.fillStyle='#5d5648'; ctx7.fillRect(cx-9,base-12,18,7);
  ctx7.fillStyle='#5d5648'; ctx7.font='800 12px Barlow, sans-serif'; ctx7.textAlign='center'; ctx7.fillText('MONUMENTO AO EXPEDICIONÁRIO',cx,base+17); ctx7.textAlign='left';
+}
+/* Roda-gigante da Redenção — reproduz a foto enviada pelo Juliano na
+   ilustração chapada do jogo: estrutura metálica clara com raios
+   finos, cabines coloridas (vermelho, verde, azul e amarelo) ao redor
+   do aro girando bem devagar, suporte em A e bilheteria na base, com
+   árvores ao redor. Só decoração de fundo, fora da pista, sem colisão. */
+function drawWheel7(cx){
+ var base=ground-24, R=116, cy=base-148;
+ var ang=REDUCED7?0.35:frame7*0.0021;
+ /* suporte em A atrás do aro */
+ ctx7.strokeStyle='#7e97a3'; ctx7.lineWidth=7; ctx7.lineCap='round';
+ ctx7.beginPath();
+ ctx7.moveTo(cx,cy); ctx7.lineTo(cx-86,base);
+ ctx7.moveTo(cx,cy); ctx7.lineTo(cx+86,base);
+ ctx7.moveTo(cx,cy); ctx7.lineTo(cx-34,base);
+ ctx7.moveTo(cx,cy); ctx7.lineTo(cx+34,base);
+ ctx7.stroke();
+ ctx7.lineWidth=3.4; ctx7.strokeStyle='#93aeb9';
+ ctx7.beginPath();
+ ctx7.moveTo(cx-62,base-42); ctx7.lineTo(cx+62,base-42);
+ ctx7.moveTo(cx-44,base-84); ctx7.lineTo(cx+44,base-84);
+ ctx7.moveTo(cx-62,base-42); ctx7.lineTo(cx+44,base-84);
+ ctx7.moveTo(cx+62,base-42); ctx7.lineTo(cx-44,base-84);
+ ctx7.stroke(); ctx7.lineCap='butt';
+ /* raios finos e aro duplo com treliça */
+ ctx7.strokeStyle='#a7bcc6'; ctx7.lineWidth=2.6;
+ for(var i=0;i<12;i++){var a=ang+i*Math.PI/6;
+  ctx7.beginPath(); ctx7.moveTo(cx,cy); ctx7.lineTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R); ctx7.stroke();}
+ ctx7.strokeStyle='#93aeb9'; ctx7.lineWidth=2.2;
+ ctx7.beginPath();
+ for(var j=0;j<=24;j++){var a2=ang+j*Math.PI/12, rr=(j%2)?R-16:R;
+  var px=cx+Math.cos(a2)*rr, py=cy+Math.sin(a2)*rr;
+  if(j===0)ctx7.moveTo(px,py); else ctx7.lineTo(px,py);}
+ ctx7.stroke();
+ ctx7.strokeStyle='#7e97a3'; ctx7.lineWidth=4.4;
+ ctx7.beginPath(); ctx7.arc(cx,cy,R,0,7); ctx7.stroke();
+ ctx7.lineWidth=3;
+ ctx7.beginPath(); ctx7.arc(cx,cy,R-16,0,7); ctx7.stroke();
+ /* cabines coloridas, sempre em pé, penduradas no aro */
+ var cols=['#e94e3c','#43a047','#2f7fd0','#f2c230'];
+ for(var k=0;k<12;k++){var a3=ang+k*Math.PI/6;
+  var gx=cx+Math.cos(a3)*R, gy=cy+Math.sin(a3)*R, col=cols[k%4];
+  ctx7.strokeStyle='#5f7681'; ctx7.lineWidth=3;
+  ctx7.beginPath(); ctx7.moveTo(gx,gy); ctx7.lineTo(gx,gy+8); ctx7.stroke();
+  ctx7.fillStyle=col;
+  ctx7.beginPath(); ctx7.arc(gx,gy+13,16,Math.PI,0); ctx7.fill(); /* teto */
+  ctx7.fillRect(gx-16,gy+13,32,17); /* corpo */
+  ctx7.fillStyle='rgba(255,255,255,.92)'; ctx7.fillRect(gx-12,gy+16,24,8); /* janela */
+  ctx7.fillStyle='rgba(20,24,18,.28)'; ctx7.fillRect(gx-16,gy+27,32,3);
+  ctx7.strokeStyle='rgba(20,24,18,.45)'; ctx7.lineWidth=1.8; ctx7.strokeRect(gx-16,gy+13,32,17);
+ }
+ /* cubo central */
+ ctx7.fillStyle='#d7e3e8'; ctx7.beginPath(); ctx7.arc(cx,cy,14,0,7); ctx7.fill();
+ ctx7.strokeStyle='#7e97a3'; ctx7.lineWidth=3.4; ctx7.stroke();
+ ctx7.fillStyle='#e94e3c'; ctx7.beginPath(); ctx7.arc(cx,cy,5.5,0,7); ctx7.fill();
+ /* bilheteria na base, como o quiosque da foto */
+ ctx7.fillStyle='#f3e3c2'; ctx7.fillRect(cx-44,base-44,88,44);
+ ctx7.strokeStyle='rgba(20,24,18,.5)'; ctx7.lineWidth=2; ctx7.strokeRect(cx-44,base-44,88,44);
+ ctx7.fillStyle='#5b6670';
+ ctx7.beginPath(); ctx7.moveTo(cx-52,base-44); ctx7.lineTo(cx-38,base-60); ctx7.lineTo(cx+38,base-60); ctx7.lineTo(cx+52,base-44); ctx7.closePath(); ctx7.fill();
+ ctx7.fillStyle='#e94e3c'; ctx7.fillRect(cx-44,base-44,88,11);
+ ctx7.fillStyle='#ffffff'; ctx7.font='800 9px Barlow, sans-serif'; ctx7.textAlign='center';
+ ctx7.fillText('BILHETERIA',cx,base-35.5);
+ ctx7.fillStyle='#2c343a'; ctx7.fillRect(cx-34,base-28,30,20); /* guichê */
+ ctx7.fillStyle='rgba(190,225,235,.9)'; ctx7.fillRect(cx-31,base-25,24,9);
+ ctx7.fillStyle='#8a5a33'; ctx7.fillRect(cx+8,base-30,20,30); /* porta */
+ ctx7.fillStyle='#f2c230'; ctx7.beginPath(); ctx7.arc(cx+23,base-15,2.4,0,7); ctx7.fill();
+ ctx7.textAlign='left';
+ /* arbustos e árvores abraçando a base */
+ ctx7.fillStyle='#2e7d32';
+ [[-116,20,27],[116,22,29],[-92,10,20],[94,9,19]].forEach(function(t){ctx7.beginPath();ctx7.arc(cx+t[0],base-t[1],t[2],0,7);ctx7.fill();});
+ ctx7.fillStyle='#43a047';
+ [[-104,30,18],[106,32,19]].forEach(function(t){ctx7.beginPath();ctx7.arc(cx+t[0],base-t[1],t[2],0,7);ctx7.fill();});
+ ctx7.fillStyle='#5d5648'; ctx7.font='800 12px Barlow, sans-serif'; ctx7.textAlign='center'; ctx7.fillText('RODA-GIGANTE',cx,base+17); ctx7.textAlign='left';
 }
 function drawPool7(cx){
  var base=ground-24;
@@ -1494,7 +1793,7 @@ function draw7(){
  for(var g=0;g<16;g++){var gx=((g*83-(scroll7%83))+83)%(W+83)-30; ctx7.beginPath(); ctx7.arc(gx,ground-22,9,0,7); ctx7.fill();}
  trees7.forEach(function(t){var tx=((t.off-scroll7*0.55)%(W+340)+(W+340))%(W+340)-170; drawTree7(tx,t.h,t.s);});
  var startI=Math.floor((scroll7*PAR7-300)/FEATW7);
- for(var fi=startI;fi<startI+4;fi++){var fx=fi*FEATW7+450-scroll7*PAR7; if(fx<-330||fx>W+330)continue; var ft=featType7(fi); if(ft==='monumento')drawMonument7(fx); else if(ft==='espelho')drawPool7(fx); else if(ft==='lago')drawLake7(fx); else if(ft==='brique')drawStalls7(fx); else drawLawn7(fx);}
+ for(var fi=startI;fi<startI+4;fi++){var fx=fi*FEATW7+450-scroll7*PAR7; if(fx<-330||fx>W+330)continue; var ft=featType7(fi); if(ft==='monumento')drawMonument7(fx); else if(ft==='roda')drawWheel7(fx); else if(ft==='espelho')drawPool7(fx); else if(ft==='lago')drawLake7(fx); else if(ft==='brique')drawStalls7(fx); else drawLawn7(fx);}
  ctx7.fillStyle='#d8c49a'; ctx7.fillRect(0,ground,W,H-ground);
  ctx7.fillStyle='#c3ab7c'; ctx7.fillRect(0,ground,W,8);
  ctx7.fillStyle='rgba(140,110,60,.4)';
@@ -1508,7 +1807,7 @@ function draw7(){
  items7.forEach(function(it){ if(it.got)return; var sx=it.wx-scroll7; if(sx<-50||sx>W+50)return; drawItemFront(ctx7,it.type,sx,ground-it.dy);});
  ctx7.fillStyle='rgba(90,70,20,.25)';ctx7.beginPath();ctx7.ellipse(player7.x+player7.w/2,ground+8,42,8,0,0,7);ctx7.fill();
  drawRunner(ctx7,player7,phase7,player7.jumping,0);
- if(!running7&&!over7){ctx7.fillStyle='rgba(20,24,18,.72)';fillView(ctx7);ctx7.fillStyle='#fff';ctx7.font=viewFont(800,34);ctx7.textAlign='center';ctx7.fillText(won7?'🌳 PARQUE VERDE VENCIDO!':'CENÁRIO 7 — PARQUE VERDE',viewCX(),182);ctx7.font=viewFont(600,20);ctx7.fillText(won7?'Registre sua pontuação e veja o Top 5 do cenário!':'Complete a corrida pelo parque, aos 1000m — toque em Começar!',viewCX(),216);ctx7.font=viewFont(600,17);ctx7.fillText('Monumento • Espelho d\'água • Lago • Brique • Bananas +10 • Medalhas +25',viewCX(),244);ctx7.textAlign='left';}
+ if(!running7&&!over7){ctx7.fillStyle='rgba(20,24,18,.72)';fillView(ctx7);ctx7.fillStyle='#fff';ctx7.font=viewFont(800,34);ctx7.textAlign='center';ctx7.fillText(won7?'🌳 PARQUE VERDE VENCIDO!':'CENÁRIO 7 — PARQUE VERDE',viewCX(),182);ctx7.font=viewFont(600,20);ctx7.fillText(won7?'Registre sua pontuação e veja o Top 5 do cenário!':'Complete a corrida pelo parque, aos 1000m — toque em Começar!',viewCX(),216);ctx7.font=viewFont(600,17);ctx7.fillText('Monumento • Roda-gigante • Espelho d\'água • Lago • Brique',viewCX(),244);ctx7.textAlign='left';}
  if(paused7){ctx7.fillStyle='rgba(20,24,18,.78)';fillView(ctx7);ctx7.fillStyle='#fff';ctx7.font=viewFont(800,40);ctx7.textAlign='center';ctx7.fillText('⏸ PAUSADO',viewCX(),186);ctx7.font=viewFont(600,20);ctx7.fillText('Intervalo — aperte P, Esc ou toque em Continuar para voltar',viewCX(),222);ctx7.font=viewFont(600,17);ctx7.fillText('Pontos e distância congelados enquanto você pausa',viewCX(),250);ctx7.textAlign='left';}
 }
 function loop7(){
@@ -2293,15 +2592,16 @@ var THUMB_STAGE={
    thumbTemp(items6,[{wx:sc+642,dy:128,type:'banana',got:false},{wx:sc+748,dy:168,type:'medal',got:false}]),
    thumbTemp(obs6,[{wx:sc+786,w:44,h:46,kind:'umbrella',hit:false}])
   ]; return thumbRestoreAll(r);},
- 7:function(){var sc=8550; var r=[
+ 7:function(){var sc=8210; var r=[
    thumbSave(function(){return running7;},function(v){running7=v;},true),
    thumbSave(function(){return paused7;},function(v){paused7=v;},false),
    thumbSave(function(){return scroll7;},function(v){scroll7=v;},sc),
    thumbSave(function(){return phase7;},function(v){phase7=v;},2.3),
    thumbSave(function(){return player7.y;},function(v){player7.y=v;},ground-player7.h),
    thumbSave(function(){return player7.jumping;},function(v){player7.jumping=v;},false),
-   thumbTemp(items7,[{wx:sc+438,dy:126,type:'banana',got:false},{wx:sc+726,dy:166,type:'medal',got:false}]),
-   thumbTemp(obs7,[{wx:sc+838,w:58,h:36,kind:'bench',hit:false}])
+   thumbSave(function(){return frame7;},function(v){frame7=v;},260),
+   thumbTemp(items7,[{wx:sc+452,dy:126,type:'banana',got:false},{wx:sc+612,dy:166,type:'medal',got:false}]),
+   thumbTemp(obs7,[{wx:sc+712,w:58,h:36,kind:'bench',hit:false}])
   ]; return thumbRestoreAll(r);},
  8:function(){var sc=2600; var r=[
    thumbSave(function(){return running8;},function(v){running8=v;},true),
