@@ -6,6 +6,34 @@
 <meta name="color-scheme" content="light dark"/>
 <link rel="icon" href="data:,"/>
 <title>Mais Que Medalha Run — o jogo do podcast</title>
+<script>
+/* ===== GOOGLE ANALYTICS 4 =====
+   ID de medição da propriedade do jogo. Para trocar, mude só esta linha.
+   O gtag.js só carrega com um ID válido (diferente do placeholder
+   G-XXXXXXXXXX); sem ID válido, os eventos ficam no dataLayer e nada quebra.
+   Nenhum dado pessoal do formulário de recorde é enviado ao Google:
+   só cenário, personagem, pontos, bananas, medalhas, distância e tempo. */
+const GA_MEASUREMENT_ID = 'G-PW5HWC56R3';
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+window.gtag = gtag;
+var GA_COUNTS = {};
+function gaCount(n, type){
+  if(!GA_COUNTS[n]) GA_COUNTS[n] = {bananas:0, medalhas:0};
+  if(type === 'medal') GA_COUNTS[n].medalhas++; else GA_COUNTS[n].bananas++;
+}
+function gaEvent(name, params){
+  try{ gtag('event', name, params || {}); }catch(e){}
+}
+if(/^G-[A-Z0-9]{4,}$/.test(GA_MEASUREMENT_ID) && GA_MEASUREMENT_ID !== 'G-XXXXXXXXXX'){
+  var gaScript = document.createElement('script');
+  gaScript.async = true;
+  gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_MEASUREMENT_ID);
+  document.head.appendChild(gaScript);
+  gtag('js', new Date());
+  gtag('config', GA_MEASUREMENT_ID);
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -817,7 +845,12 @@ function setChar(key){
   redrawAll();
   if(typeof renderThumbs==='function')renderThumbs();
 }
-document.querySelectorAll('.pick').forEach(function(b){ b.addEventListener('click',function(){ setChar(b.dataset.char); }); });
+document.querySelectorAll('.pick').forEach(function(b){ b.addEventListener('click',function(){
+  setChar(b.dataset.char);
+  /* GA4: preferência de personagem, mesmo de quem escolhe e não joga.
+     Usa CHAR já resolvido pelo setChar. */
+  gaEvent('personagem_escolhido',{personagem:CHAR_NAMES[CHAR]});
+}); });
 
 /* ===== CENÁRIO 1 — ORLA WARM-UP ===== */
 var canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
@@ -858,7 +891,7 @@ function loop(){
  if(player.y>=ground-player.h){player.y=ground-player.h;player.vy=0;player.jumping=false}
  spawn();
  obs.forEach(function(o){o.x-=speed; if(!o.hit && o.x<player.x+player.w-28 && o.x+o.w>player.x+24 && player.y+player.h>ground-17){o.hit=true;hearts--; setMsg(hearts>0?'Ai — cone! Restam '+hearts+' coração(ões). Continue!':''); if(hearts<=0){over=true;running=false; best=Math.max(best,score); setMsg('Fim de corrida com '+score+' pts. Toque em Reiniciar — o Cenário 1 foi feito para tentar de novo. 🍌');}}});
- items.forEach(function(it){it.x-=speed; if(!it.got && it.x<player.x+player.w && it.x+30>player.x && it.y<player.y+player.h && it.y+30>player.y){it.got=true; score+=it.type==='medal'?25:10; setMsg(it.type==='medal'?'🏅 Medalha! +25':'🍌 Banana! +10');}});
+ items.forEach(function(it){it.x-=speed; if(!it.got && it.x<player.x+player.w && it.x+30>player.x && it.y<player.y+player.h && it.y+30>player.y){it.got=true; gaCount(1,it.type); score+=it.type==='medal'?25:10; setMsg(it.type==='medal'?'🏅 Medalha! +25':'🍌 Banana! +10');}});
  obs=obs.filter(function(o){return o.x>-60}); items=items.filter(function(i){return i.x>-60&&!i.got});
  if(dist>=600&&!won){won=true;running=false;score+=100;best=Math.max(best,score);setMsg('🏅 Cenário 1 completo! +100 de bônus de chegada. Pontuação final: '+score+'. Registre sua pontuação e veja o Top 5 do cenário! 🍌');}
  updateHUD(); draw();
@@ -917,7 +950,7 @@ function loop2(){
  if(player2.y>=ground-player2.h){player2.y=ground-player2.h;player2.vy=0;player2.jumping=false}
  spawn2();
  obs2.forEach(function(o){o.x-=speed2; var overlap=o.x<player2.x+player2.w-28 && o.x+o.w>player2.x+24; var groundedHit=player2.y+player2.h>ground-17; var peelHit=o.kind==='peel' && !player2.jumping && o.x<player2.x+player2.w-10 && o.x+o.w>player2.x+10; if(!o.hit && ((o.kind==='cone'&&overlap&&groundedHit)||peelHit)){o.hit=true;hearts2--; if(o.kind==='peel'){slide2=28; setMsg2(hearts2>0?'💥 Escorregou numa casca! Você desliza — restam '+hearts2+' coração(ões). Pule as cascas!':'');}else{setMsg2(hearts2>0?'Ai — cone! Restam '+hearts2+' coração(ões). Continue a correria!':'');} if(hearts2<=0){over2=true;running2=false; best2=Math.max(best2,score2); setMsg2('Fim de corrida com '+score2+' pts e '+bananas2+' bananas. Toque em Reiniciar — a correria premia quem tenta de novo! 🍌');}}});
- items2.forEach(function(it){it.x-=speed2; if(!it.got && it.x<player2.x+player2.w && it.x+30>player2.x && it.y<player2.y+player2.h && it.y+30>player2.y){it.got=true; if(it.type==='banana'){bananas2++; score2+=20; setMsg2('🍌 Banana! +20 — '+bananas2+' / '+GOAL2+' coletadas');}else{score2+=25; setMsg2('🏅 Medalha! +25 — bananas: '+bananas2+' / '+GOAL2);}}});
+ items2.forEach(function(it){it.x-=speed2; if(!it.got && it.x<player2.x+player2.w && it.x+30>player2.x && it.y<player2.y+player2.h && it.y+30>player2.y){it.got=true; gaCount(2,it.type); if(it.type==='banana'){bananas2++; score2+=20; setMsg2('🍌 Banana! +20 — '+bananas2+' / '+GOAL2+' coletadas');}else{score2+=25; setMsg2('🏅 Medalha! +25 — bananas: '+bananas2+' / '+GOAL2);}}});
  obs2=obs2.filter(function(o){return o.x>-60}); items2=items2.filter(function(i){return i.x>-60&&!i.got});
  if(bananas2>=GOAL2&&!won2){won2=true;running2=false;score2+=150;best2=Math.max(best2,score2);setMsg2('🍌🏅 Cenário 2 completo! 30 bananas coletadas +150 de bônus de chegada. Pontuação final: '+score2+'. Registre sua pontuação e veja o Top 5 do cenário!');}
  updateHUD2(); draw2();
@@ -1004,7 +1037,7 @@ function loop3(){
  if(player3.y>=gy-player3.h){player3.y=gy-player3.h;player3.vy=0;player3.jumping=false}
  spawn3();
  obs3.forEach(function(o){ if(o.hit)return; var sx=o.wx-scroll3; if(sx<-80||sx>W+80)return; var base=groundY3(sx+o.w/2); var overlap=sx<player3.x+player3.w-28 && sx+o.w>player3.x+24; if(overlap && player3.y+player3.h>base-13){o.hit=true;hearts3--; setMsg3(hearts3>0?(o.kind==='rock'?'Ai — pedra! ':'Ai — cone! ')+'Restam '+hearts3+' coração(ões). Continue subindo!':''); if(hearts3<=0){over3=true;running3=false; best3=Math.max(best3,score3); setMsg3('Fim de corrida aos '+Math.floor(dist3)+'m com '+score3+' pts. Toque em Reiniciar — a ladeira premia quem tenta de novo! 🌅');}}});
- items3.forEach(function(it){ if(it.got)return; var sx=it.wx-scroll3; if(sx<-60||sx>W+60)return; var iy=groundY3(sx)-it.dy; if(sx<player3.x+player3.w && sx+30>player3.x && iy<player3.y+player3.h && iy+30>player3.y){it.got=true; score3+=it.type==='medal'?25:10; setMsg3(it.type==='medal'?'🏅 Medalha! +25':'🍌 Banana! +10');}});
+ items3.forEach(function(it){ if(it.got)return; var sx=it.wx-scroll3; if(sx<-60||sx>W+60)return; var iy=groundY3(sx)-it.dy; if(sx<player3.x+player3.w && sx+30>player3.x && iy<player3.y+player3.h && iy+30>player3.y){it.got=true; gaCount(3,it.type); score3+=it.type==='medal'?25:10; setMsg3(it.type==='medal'?'🏅 Medalha! +25':'🍌 Banana! +10');}});
  obs3=obs3.filter(function(o){return o.wx-scroll3>-80}); items3=items3.filter(function(i){return i.wx-scroll3>-80&&!i.got});
  if(dist3>=GOAL3&&!won3){won3=true;running3=false;score3+=150;best3=Math.max(best3,score3);setMsg3('🌅🏅 Cenário 3 completo! Você chegou ao topo, aos 800m, +150 de bônus de chegada. Pontuação final: '+score3+'. Registre sua pontuação e veja o Top 5 do cenário!');}
  updateHUD3(); draw3();
@@ -1092,7 +1125,7 @@ function loop4(){
  if(player4.y>=ground-player4.h){player4.y=ground-player4.h;player4.vy=0;player4.jumping=false}
  spawn4();
  obs4.forEach(function(o){ if(o.hit)return; var sx=o.wx-scroll4; if(sx<-80||sx>W+80)return; var overlap=sx<player4.x+player4.w-28 && sx+o.w>player4.x+24; if(overlap && player4.y+player4.h>ground-o.h+19){o.hit=true;hearts4--; setMsg4(hearts4>0?(o.kind==='log'?'Ai — tropeçou num tronco caído! ':'Ai — enroscou numa raiz! ')+'Restam '+hearts4+' coração(ões). Continue na trilha!':''); if(hearts4<=0){over4=true;running4=false; best4=Math.max(best4,score4); setMsg4('Fim de corrida aos '+Math.floor(dist4)+'m com '+score4+' pts. Toque em Reiniciar — a trilha premia quem tenta de novo! 🌲');}}});
- items4.forEach(function(it){ if(it.got)return; var sx=it.wx-scroll4; if(sx<-60||sx>W+60)return; var iy=ground-it.dy; if(sx<player4.x+player4.w && sx+30>player4.x && iy<player4.y+player4.h && iy+30>player4.y){it.got=true; score4+=it.type==='medal'?25:10; setMsg4(it.type==='medal'?'🏅 Medalha! +25':'🍌 Banana! +10');}});
+ items4.forEach(function(it){ if(it.got)return; var sx=it.wx-scroll4; if(sx<-60||sx>W+60)return; var iy=ground-it.dy; if(sx<player4.x+player4.w && sx+30>player4.x && iy<player4.y+player4.h && iy+30>player4.y){it.got=true; gaCount(4,it.type); score4+=it.type==='medal'?25:10; setMsg4(it.type==='medal'?'🏅 Medalha! +25':'🍌 Banana! +10');}});
  obs4=obs4.filter(function(o){return o.wx-scroll4>-90}); items4=items4.filter(function(i){return i.wx-scroll4>-90&&!i.got}); muds4=muds4.filter(function(m){return m.wx+m.w-scroll4>-40});
  if(dist4>=GOAL4&&!won4){won4=true;running4=false;score4+=150;best4=Math.max(best4,score4);setMsg4('🌲🏅 Cenário 4 completo! Você chegou à clareira, aos 700m, +150 de bônus de chegada. Pontuação final: '+score4+'. Registre sua pontuação e veja o Top 5 do cenário! 🌙');}
  updateHUD4(); draw4();
@@ -1176,7 +1209,7 @@ function loop5(){
  if(player5.y>=ground-player5.h){player5.y=ground-player5.h;player5.vy=0;player5.jumping=false}
  spawn5();
  obs5.forEach(function(o){ if(o.hit)return; var sx=o.wx-scroll5; if(sx<-80||sx>W+80)return; var overlap=sx<player5.x+player5.w-28 && sx+o.w>player5.x+24; if(overlap && player5.y+player5.h>ground-o.h+19){o.hit=true;hearts5--; setMsg5(hearts5>0?(o.kind==='rock'?'Ai — pedra escondida na noite! ':'Ai — cone no escuro! ')+'Restam '+hearts5+' coração(ões). Continue sob o luar!':''); if(hearts5<=0){over5=true;running5=false; best5=Math.max(best5,score5); setMsg5('Fim de corrida aos '+Math.floor(dist5)+'m com '+score5+' pts. A noite venceu dessa vez — toque em Reiniciar e tente de novo! 🌙');}}});
- items5.forEach(function(it){ if(it.got)return; var sx=it.wx-scroll5; if(sx<-60||sx>W+60)return; var iy=ground-it.dy; if(sx<player5.x+player5.w && sx+30>player5.x && iy<player5.y+player5.h && iy+30>player5.y){it.got=true; score5+=it.type==='medal'?25:10; setMsg5(it.type==='medal'?'🏅 Medalha brilhando no escuro! +25':'🍌 Banana! +10');}});
+ items5.forEach(function(it){ if(it.got)return; var sx=it.wx-scroll5; if(sx<-60||sx>W+60)return; var iy=ground-it.dy; if(sx<player5.x+player5.w && sx+30>player5.x && iy<player5.y+player5.h && iy+30>player5.y){it.got=true; gaCount(5,it.type); score5+=it.type==='medal'?25:10; setMsg5(it.type==='medal'?'🏅 Medalha brilhando no escuro! +25':'🍌 Banana! +10');}});
  obs5=obs5.filter(function(o){return o.wx-scroll5>-90}); items5=items5.filter(function(i){return i.wx-scroll5>-90&&!i.got}); shadows5=shadows5.filter(function(sh){return sh.wx+sh.w-scroll5>-40});
  if(dist5>=GOAL5&&!won5){won5=true;running5=false;score5+=150;best5=Math.max(best5,score5);setMsg5('🌙🏅 Cenário 5 completo! Você correu sob o luar até o amanhecer, aos 800m, +150 de bônus de chegada. Pontuação final: '+score5+'. Registre sua pontuação e veja o Top 5 do cenário! 🏖️');}
  updateHUD5(); draw5();
@@ -1307,7 +1340,7 @@ function loop6(){
  if(player6.y>=ground-player6.h){player6.y=ground-player6.h;player6.vy=0;player6.jumping=false}
  spawn6();
  obs6.forEach(function(o){ if(o.hit)return; var sx=o.wx-scroll6; if(sx<-80||sx>W+80)return; var overlap=sx<player6.x+player6.w-28 && sx+o.w>player6.x+24; if(overlap && player6.y+player6.h>ground-o.h+19){o.hit=true;hearts6--; setMsg6(hearts6>0?'Ai — '+o.label+'! Restam '+hearts6+' coração(ões). Continue pela praia!':''); if(hearts6<=0){over6=true;running6=false; best6=Math.max(best6,score6); setMsg6('Fim de corrida aos '+Math.floor(dist6)+'m com '+score6+' pts. Toque em Reiniciar — a praia premia quem tenta de novo! 🏖️');}}});
- items6.forEach(function(it){ if(it.got)return; var sx=it.wx-scroll6; if(sx<-60||sx>W+60)return; var iy=ground-it.dy; if(sx<player6.x+player6.w && sx+30>player6.x && iy<player6.y+player6.h && iy+30>player6.y){it.got=true; score6+=it.type==='medal'?25:10; setMsg6(it.type==='medal'?'🏅 Medalha! +25':'🍌 Banana! +10');}});
+ items6.forEach(function(it){ if(it.got)return; var sx=it.wx-scroll6; if(sx<-60||sx>W+60)return; var iy=ground-it.dy; if(sx<player6.x+player6.w && sx+30>player6.x && iy<player6.y+player6.h && iy+30>player6.y){it.got=true; gaCount(6,it.type); score6+=it.type==='medal'?25:10; setMsg6(it.type==='medal'?'🏅 Medalha! +25':'🍌 Banana! +10');}});
  obs6=obs6.filter(function(o){return o.wx-scroll6>-90}); items6=items6.filter(function(i){return i.wx-scroll6>-90&&!i.got}); waves6=waves6.filter(function(wv){return wv.wx+wv.w-scroll6>-60});
  if(dist6>=GOAL6&&!won6){won6=true;running6=false;score6+=150;best6=Math.max(best6,score6);setMsg6('🏖️🏅 Cenário 6 completo! Você chegou ao fim da praia, aos 900m, +150 de bônus de chegada. Pontuação final: '+score6+'. Registre sua pontuação e veja o Top 5 do cenário! 🌳');}
  updateHUD6(); draw6();
@@ -1489,7 +1522,7 @@ function loop7(){
  if(player7.y>=ground-player7.h){player7.y=ground-player7.h;player7.vy=0;player7.jumping=false}
  spawn7();
  obs7.forEach(function(o){ if(o.hit)return; var sx=o.wx-scroll7; if(sx<-90||sx>W+90)return; var overlap=sx<player7.x+player7.w-28 && sx+o.w>player7.x+24; if(overlap && player7.y+player7.h>ground-o.h+25){o.hit=true;hearts7--; setMsg7(hearts7>0?'Ai — '+o.label+'! Restam '+hearts7+' coração(ões). Continue pelo parque!':''); if(hearts7<=0){over7=true;running7=false; best7=Math.max(best7,score7); setMsg7('Fim de corrida aos '+Math.floor(dist7)+'m com '+score7+' pts. Toque em Reiniciar — o parque premia quem tenta de novo! 🌳');}}});
- items7.forEach(function(it){ if(it.got)return; var sx=it.wx-scroll7; if(sx<-60||sx>W+60)return; var iy=ground-it.dy; if(sx<player7.x+player7.w && sx+30>player7.x && iy<player7.y+player7.h && iy+30>player7.y){it.got=true; score7+=it.type==='medal'?25:10; setMsg7(it.type==='medal'?'🏅 Medalha! +25':'🍌 Banana! +10');}});
+ items7.forEach(function(it){ if(it.got)return; var sx=it.wx-scroll7; if(sx<-60||sx>W+60)return; var iy=ground-it.dy; if(sx<player7.x+player7.w && sx+30>player7.x && iy<player7.y+player7.h && iy+30>player7.y){it.got=true; gaCount(7,it.type); score7+=it.type==='medal'?25:10; setMsg7(it.type==='medal'?'🏅 Medalha! +25':'🍌 Banana! +10');}});
  obs7=obs7.filter(function(o){return o.wx-scroll7>-90}); items7=items7.filter(function(i){return i.wx-scroll7>-90&&!i.got});
  if(dist7>=GOAL7&&!won7){won7=true;running7=false;score7+=150;best7=Math.max(best7,score7);setMsg7('🌳🏅 Cenário 7 completo! Você correu pelo Parque da Redenção até os 1000m, +150 de bônus de chegada. Pontuação final: '+score7+'. Registre sua pontuação e veja o Top 5 do cenário!');}
  updateHUD7(); draw7();
@@ -1685,7 +1718,7 @@ function loop8(){
  if(player8.y>=floorY){player8.y=floorY;player8.vy=0;player8.jumping=false}
  spawn8();
  obs8.forEach(function(o){ if(o.hit)return; var sx=o.wx-scroll8; if(sx<-100||sx>W+100)return; var gy=groundY8(sx+o.w/2); var overlap=sx<player8.x+player8.w-28 && sx+o.w>player8.x+24; if(overlap && player8.y+player8.h>gy-o.h+25){o.hit=true;hearts8--; setMsg8(hearts8>0?'Ai — '+o.label+'! Restam '+hearts8+' coração(ões). Continue subindo!':''); if(hearts8<=0){over8=true;running8=false; best8=Math.max(best8,score8); setMsg8('Fim de corrida aos '+Math.floor(dist8)+'m com '+score8+' pts. Toque em Reiniciar — a serra premia quem tenta de novo! ⛰️');}}});
- items8.forEach(function(it){ if(it.got)return; var sx=it.wx-scroll8; if(sx<-60||sx>W+60)return; var iy=groundY8(sx)-it.dy; if(sx<player8.x+player8.w && sx+30>player8.x && iy<player8.y+player8.h && iy+30>player8.y){it.got=true; score8+=it.type==='medal'?25:10; setMsg8(it.type==='medal'?'🏅 Medalha! +25':'🍌 Banana! +10');}});
+ items8.forEach(function(it){ if(it.got)return; var sx=it.wx-scroll8; if(sx<-60||sx>W+60)return; var iy=groundY8(sx)-it.dy; if(sx<player8.x+player8.w && sx+30>player8.x && iy<player8.y+player8.h && iy+30>player8.y){it.got=true; gaCount(8,it.type); score8+=it.type==='medal'?25:10; setMsg8(it.type==='medal'?'🏅 Medalha! +25':'🍌 Banana! +10');}});
  obs8=obs8.filter(function(o){return o.wx-scroll8>-100}); items8=items8.filter(function(i){return i.wx-scroll8>-100&&!i.got});
  if(dist8>=GOAL8&&!won8){won8=true;running8=false;score8+=200;best8=Math.max(best8,score8);setMsg8('⛰️🏅🏆 Cenário 8 completo — e a série também! Você chegou ao mirante, aos 1100m, +200 de bônus de chegada. Pontuação final: '+score8+'. Foram 8 cenários: da Orla ao topo da serra, com bananas, medalhas e muita corrida. Obrigado por jogar, Juliano — medalha, banana e serra vencida! Registre sua pontuação e veja o Top 5 do cenário!');}
  updateHUD8(); draw8();
@@ -1830,6 +1863,7 @@ document.getElementById('recordForm').addEventListener('submit',function(e){
  var entry={id:logSeq,registrado_em:new Date().toISOString(),cenario_numero:savedLevel,cenario_nome:LEVEL_NAMES[savedLevel],nome:name,pontos:savedScore,corredor:CHAR_NAMES[CHAR],resultado:pendingRecord.won?'vitoria':'fim_de_corrida',distancia_m:Math.floor(levelCtl(savedLevel).state().dist||0)};
  RANK_LOG.push(entry);
  RANK[savedLevel].push({id:entry.id,name:name,score:savedScore});
+ gaEvent('pontuacao_registrada',{cenario_numero:savedLevel,cenario_nome:LEVEL_NAMES[savedLevel],pontos:savedScore});
  rankLevel=savedLevel;
  document.getElementById('recEmail').value='';
  document.getElementById('recPhone').value='';
@@ -2308,6 +2342,63 @@ function renderThumbs(){
 }
 renderThumbs();
 if(document.fonts&&document.fonts.ready&&document.fonts.ready.then)document.fonts.ready.then(function(){renderThumbs();});
+
+
+/* ===== EVENTOS DO JOGO (GA4) =====
+   Observa o estado dos 8 cenários sem mexer na jogabilidade:
+   - cenario_iniciado: quando uma corrida começa (não dispara ao retomar
+     da pausa; dispara de novo a cada nova corrida, inclusive no reinício
+     depois de vitória ou game over);
+   - cenario_concluido: vitória, com pontos, bananas, medalhas e tempo;
+   - cenario_nao_concluido: corações zerados, com pontos e distância —
+     é o evento que mostra em qual cenário o pessoal não completa;
+   - personagem_escolhido: clique/toque num personagem no menu de seleção
+     (parâmetro personagem), mesmo sem jogar — junto do personagem que o
+     cenario_iniciado já leva, mostra qual é o personagem mais utilizado;
+   - clique_link_externo: YouTube e Instagram do rodapé do menu.
+   O tempo desconta os períodos de pausa. */
+var GA_WATCH=[
+ {n:1,state:'idle',get:function(){return{running:running,paused:paused,won:won,over:over,score:score,dist:dist};}},
+ {n:2,state:'idle',get:function(){return{running:running2,paused:paused2,won:won2,over:over2,score:score2,dist:dist2};}},
+ {n:3,state:'idle',get:function(){return{running:running3,paused:paused3,won:won3,over:over3,score:score3,dist:dist3};}},
+ {n:4,state:'idle',get:function(){return{running:running4,paused:paused4,won:won4,over:over4,score:score4,dist:dist4};}},
+ {n:5,state:'idle',get:function(){return{running:running5,paused:paused5,won:won5,over:over5,score:score5,dist:dist5};}},
+ {n:6,state:'idle',get:function(){return{running:running6,paused:paused6,won:won6,over:over6,score:score6,dist:dist6};}},
+ {n:7,state:'idle',get:function(){return{running:running7,paused:paused7,won:won7,over:over7,score:score7,dist:dist7};}},
+ {n:8,state:'idle',get:function(){return{running:running8,paused:paused8,won:won8,over:over8,score:score8,dist:dist8};}}
+];
+setInterval(function(){
+ var now=Date.now();
+ GA_WATCH.forEach(function(w){
+  var st=w.get();
+  if(st.running&&w.state!=='running'){
+   w.state='running'; w.startAt=now; w.pausedTotal=0; w.pauseStart=0;
+   GA_COUNTS[w.n]={bananas:0,medalhas:0};
+   gaEvent('cenario_iniciado',{cenario_numero:w.n,cenario_nome:LEVEL_NAMES[w.n],personagem:CHAR_NAMES[CHAR]});
+  }
+  if(w.state==='running'){
+   if(st.paused&&!w.pauseStart)w.pauseStart=now;
+   if(!st.paused&&w.pauseStart){w.pausedTotal+=now-w.pauseStart; w.pauseStart=0;}
+   if(st.won||st.over){
+    w.state='ended';
+    var counts=GA_COUNTS[w.n]||{bananas:0,medalhas:0};
+    var tempo=Math.max(0,Math.round((now-w.startAt-w.pausedTotal)/1000));
+    gaEvent(st.won?'cenario_concluido':'cenario_nao_concluido',{
+     cenario_numero:w.n,cenario_nome:LEVEL_NAMES[w.n],personagem:CHAR_NAMES[CHAR],
+     pontos:st.score,bananas:counts.bananas,medalhas:counts.medalhas,
+     distancia:Math.floor(st.dist),tempo_segundos:tempo
+    });
+   }else if(!st.running){
+    w.state='idle'; /* reiniciou ou voltou ao menu no meio da corrida */
+   }
+  }
+ });
+},100);
+document.querySelectorAll('.social-link').forEach(function(link){
+ link.addEventListener('click',function(){
+  gaEvent('clique_link_externo',{destino:link.classList.contains('youtube')?'youtube':'instagram'});
+ });
+});
 
 renderRanking();
 
